@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="enrollee_list_detail_report">
+            <div style="font-size:10px; font-family: 'Helvetica', 'Arial', sans-serif; color: #333; {{'page-break-after: always;' if not o_last else ''}}">
+                <div class="page-front" style="padding: 15px;">
+                    
+                    <table width="100%" style="border-bottom: 2px solid #333; border-collapse:collapse; margin-bottom: 15px;">
+                        <tr>
+                            <td width="20%" style="padding-bottom: 10px;">
+                                <center>
+                                    <img t-if="res_company.logo" t-att-src="image_data_uri(res_company.logo)" style="height: 40px; width: auto;"/>
+                                </center>
+                            </td>
+                            <td width="80%" style="text-align: right; vertical-align: bottom; padding-bottom: 10px;">
+                                <h3 style="margin:0; text-transform: uppercase;">Active Enrollee List</h3>
+                                <span style="font-size: 10px; color: #666;">
+                                    Report Date: <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%Y-%m-%d')"/>
+                                </span>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <div style="margin-bottom: 20px;">
+                        <span style="font-size: 9px; color: #666; font-weight: bold;">HCP / PROVIDER</span><br/>
+                        <span style="font-size: 16px; font-weight: bold;"><t t-esc="o['name']"/></span>
+                    </div>
+
+                    <table width="100%" style="border-collapse:collapse;">
+                        <thead>
+                            <tr style="border-bottom: 2px solid #333; text-align: left; font-size: 9px; text-transform: uppercase;">
+                                <th style="padding: 8px 4px; width: 5%;">SN</th>
+                                <th style="padding: 8px 4px; width: 15%;">Enr. Code</th>
+                                <th style="padding: 8px 4px; width: 25%;">Surname</th>
+                                <th style="padding: 8px 4px; width: 20%;">First Name</th>
+                                <th style="padding: 8px 4px; width: 15%;">Other Name</th>
+                                <th style="padding: 8px 4px; width: 20%;">Plan Type</th>
+                            </tr>
+                        </thead>
+                        <tbody style="font-size: 9px;">
+                            <t t-set="i" t-value="0" />
+                            <tr t-foreach="print_capitation(o)" t-as="line" style="border-bottom: 1px solid #ddd;">
+                                <t t-set="i" t-value="i+1"/>
+                                <td style="padding: 6px 4px; text-align: center;"><span t-esc="i"/></td>
+                                <td style="padding: 6px 4px; font-weight: bold;"><span t-esc="line['code']"/></td>
+                                <td style="padding: 6px 4px; text-transform: uppercase;"><span t-esc="line['surname']"/></td>
+                                <td style="padding: 6px 4px;"><span t-esc="line['firstname']"/></td>
+                                <td style="padding: 6px 4px;"><span t-esc="line['othername']"/></td>
+                                <td style="padding: 6px 4px; font-style: italic;"><span t-esc="line['name']"/></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div style="margin-top: 20px; text-align: right; border-top: 1px solid #333; padding-top: 10px;">
+                        <span style="font-weight: bold; font-size: 11px;">
+                            Total Active Enrollees for this Provider: <t t-esc="i"/>
+                        </span>
+                    </div>
+
+                </div>
+            </div>
+        </template>
+
+        <template id="enrollee_list_template">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-call="hmo_management.enrollee_list_detail_report"/>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

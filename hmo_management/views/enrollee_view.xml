@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_enrollee_list" model="ir.ui.view">
+        <field name="name">enrollee.list</field>
+        <field name="model">enrollee</field>
+        <field name="priority">2</field>
+        <field name="arch" type="xml">
+            <list string="Enrollee">
+                <field name="surname" string="Surname"/>
+                <field name="firstname"/>
+                <field name="code" string="ID Number"/>
+                <field name="employer"/>
+                <field name="hcp"/>
+                <field name="plan"/>
+                <field name="state"/>
+                <field name="end_date" widget="date"/>
+                <field name="dependents" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_enrollee_form" model="ir.ui.view">
+        <field name="name">enrollee.form</field>
+        <field name="model">enrollee</field>
+        <field name="arch" type="xml">
+
+            <form string="Enrollee">
+
+                <!-- TOP HEADER: 3 equal columns -->
+                <group col="6" colspan="6">
+
+                    <!-- Column 1: Identity -->
+                    <group col="2" colspan="2">
+                        <field name="surname"
+                               required="1"
+                               string="Surname"/>
+                        <field name="firstname"
+                               required="1"
+                               string="First Name"/>
+                        <field name="othername"
+                               string="Middle Name"/>
+                        <field name="code"
+                               string="ID Number"
+                               required="1"/>
+                        <field name="active"/>
+                    </group>
+
+                    <!-- Column 2: Plan / HCP / Employer -->
+                    <group col="2" colspan="2">
+                        <field name="plan"
+                               required="1"
+                               string="Health Plan"
+                               options="{'no_create': True}"/>
+                        <field name="hcp"
+                               string="HCP"
+                               options="{'no_create': True}"/>
+                        <field name="employer"
+                               string="Employer"
+                               options="{'no_create': True}"/>
+                        <field name="uncapitated"
+                               string="Not Capitated"/>
+                        <field name="enforce"
+                               string="Waive plan limit"
+                               groups="purchase.group_purchase_manager"/>
+                    </group>
+
+                    <!-- Column 3: Dates -->
+                    <group col="2" colspan="2">
+                        <field name="start_date"
+                               string="Start Date"/>
+                        <field name="end_date"
+                               string="End Date"/>
+                        <field name="policy_start_date"
+                               string="Policy Start Date"/>
+                        <field name="policy_cycle_date"
+                               string="Current Policy Cycle"/>
+                        <field name="ref"
+                               string="External Reference"/>
+                    </group>
+
+                </group>
+
+                <notebook colspan="4">
+
+                    <!-- TAB 1: General -->
+                    <page string="General">
+                        <group col="4" colspan="4">
+
+                            <!-- Left: Personal Details -->
+                            <group col="4" colspan="3"
+                                   string="PERSONAL DETAILS">
+                                <group col="2" colspan="2">
+                                    <field name="dob"
+                                           string="Date of Birth"/>
+                                    <field name="country"
+                                           string="Country"/>
+                                    <field name="lga"
+                                           string="LGA"/>
+                                    <field name="email"
+                                           widget="email"
+                                           string="Email"/>
+                                    <field name="gender"
+                                           required="1"
+                                           string="Gender"/>
+                                    <field name="marital"
+                                           required="1"
+                                           string="Marital"/>
+                                    <field name="occupation"
+                                           string="Occupation"/>
+                                    <field name="password"
+                                           string="Password"/>
+									<field name="nin"
+                                           string="NIN"/>
+                                </group>
+                                <group col="2" colspan="2">
+                                    <field name="address"
+                                           string="Address"/>
+                                    <field name="state"
+                                           required="1"
+                                           string="State"/>
+                                    <field name="town"
+                                           string="Town"/>
+                                    <field name="phone"
+                                           string="Phone"/>
+                                </group>
+                            </group>
+
+                            <!-- Right: Photo -->
+                            <group col="1" colspan="1"
+                                   string="PHOTO">
+                                <field name="picture"
+                                       nolabel="1"
+                                       widget="image"
+                                       options="{'size': [200, 200]}"/>
+                            </group>
+
+                        </group>
+                    </page>
+
+                    <!-- TAB 2: Cover Details -->
+                    <page string="Cover Details">
+                        <group>
+                            <group>
+                                <field name="coverage"
+                                       required="1"
+                                       string="Coverage"/>
+                                <field name="type"
+                                       required="1"/>
+                                <field name="dependent1"/>
+                                <field name="dependent2"/>
+                                <field name="dependent3"/>
+                                <field name="dependent4"/>
+                                <field name="dependent5"/>
+                            </group>
+                            <group>
+                                <field name="extra1"/>
+                                <field name="extra2"/>
+                                <field name="extra3"/>
+                                <field name="extra4"/>
+                                <field name="extra5"/>
+                            </group>
+                            <group>
+                                <field name="principal_id"
+                                       readonly="1"
+                                       force_save="1"/>
+                            </group>
+                        </group>
+                    </page>
+
+                    <!-- TAB 3: Medical Notes -->
+                    <page string="Medical Notes">
+                        <group>
+                            <group>
+                                <field name="bloodgroup"/>
+                                <field name="genotype"/>
+                            </group>
+                            <group>
+                                <field name="comment"
+                                       string="Comments"/>
+                            </group>
+                        </group>
+                    </page>
+
+                    <!-- TAB 4: Medical History -->
+                    <page string="Medical History">
+                        <field name="treatment_lines">
+                            <list>
+                                <field name="product_id"/>
+                                <field name="name"/>
+                                <field name="product_qty"/>
+                                <field name="product_uom_id"/>
+                                <field name="price_unit"/>
+                                <field name="provider_price"
+                                       string="Amount Requested"/>
+                                <field name="price_subtotal"
+                                       widget="monetary"
+                                       string="Amount Vetted"/>
+                                <field name="pricing_difference"/>
+                            </list>
+                        </field>
+                    </page>
+
+                </notebook>
+            </form>
+
+        </field>
+    </record>
+
+    <record id="enrollee_search_view" model="ir.ui.view">
+        <field name="name">Enrollees</field>
+        <field name="model">enrollee</field>
+        <field name="arch" type="xml">
+            <search string="Search Enrollees">
+                <filter string="Current"
+                        icon="terp-check"
+                        name="current"
+                        domain="['|',('end_date','&gt;=', time.strftime('%Y-%m-%d')),('end_date','=',False)]"
+                        help="Cover in progress"/>
+                <filter string="Expired"
+                        icon="terp-emblem-important"
+                        name="expired"
+                        domain="[('end_date','&lt;', time.strftime('%Y-%m-%d'))]"
+                        help="Covers whose end date already passed"/>
+                <filter string="Pending"
+                        icon="terp-emblem-important"
+                        name="pending"
+                        domain="['|',('code','=','PENDING'),('code','=','pending')]"
+                        help="Covers pending activations"/>
+                <field name="code" string="Enrollee Code"/>
+                <field name="surname"/>
+                <field name="firstname"/>
+                <field name="employer"/>
+                <field name="hcp"/>
+                <field name="plan"/>
+                <field name="end_date"/>
+                <separator/>
+                <group>
+                    <filter string="HCP"
+                            name="hcp"
+                            domain="[]"
+                            context="{'group_by' : 'hcp'}"/>
+                    <filter string="Employer"
+                            name="employer"
+                            domain="[]"
+                            context="{'group_by' : 'employer'}"/>
+                    <filter string="Plan"
+                            name="plan"
+                            domain="[]"
+                            context="{'group_by' : 'plan'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_enrollee_pivot">
+        <field name="name">enrollee.pivot</field>
+        <field name="model">enrollee</field>
+        <field name="arch" type="xml">
+            <pivot string="Enrollees">
+                <field name="hcp" type="row"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="enrollee_list_view" model="ir.actions.act_window">
+        <field name="name">Enrollees</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">enrollee</field>
+        <field name="view_mode">list,form,pivot</field>
+        <!-- NO view_id here -->
+    </record>
+
+    <record id="enrollee_list_view_act_list" model="ir.actions.act_window.view">
+        <field name="sequence">1</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_enrollee_list"/>
+        <field name="act_window_id" ref="enrollee_list_view"/>
+    </record>
+
+    <record id="enrollee_list_view_act_form" model="ir.actions.act_window.view">
+        <field name="sequence">2</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_enrollee_form"/>
+        <field name="act_window_id" ref="enrollee_list_view"/>
+    </record>
+
+    <record id="enrollee_list_view_act_pivot" model="ir.actions.act_window.view">
+        <field name="sequence">3</field>
+        <field name="view_mode">pivot</field>
+        <field name="view_id" ref="view_enrollee_pivot"/>
+        <field name="act_window_id" ref="enrollee_list_view"/>
+    </record>
+
+    <record id="view_lga_list" model="ir.ui.view">
+        <field name="name">lga.list</field>
+        <field name="model">lga</field>
+        <field name="priority">2</field>
+        <field name="arch" type="xml">
+            <list string="LGA">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="lga_view" model="ir.actions.act_window">
+        <field name="name">LGA</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">lga</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	 	
+	<record id="view_provider_profile_tree" model="ir.ui.view">
+        <field name="name">provider.profile.tree</field>
+        <field name="model">provider.profile</field>
+		<field name="priority">2</field>
+        <field name="arch" type="xml">
+            <list string="Provider Profile">
+                <field name="name" />   
+				<field name="date" />   
+				<field name="state" />   
+            </list>
+        </field>
+    </record>
+	
+	<record id="view_provider_profile_form" model="ir.ui.view">
+        <field name="name">provider.profile.form</field>
+        <field name="model">provider.profile</field>
+		<field name="priority">2</field>
+        <field name="arch" type="xml">
+            <form string="Provider Profile">
+				<header>
+					<button name="action_upload" invisible="state != 'draft'" string="Upload" type="object" class="oe_highlight"/>
+                    <button name="action_cancel" invisible="state != 'draft'" string="Cancel" type="object"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,post" readonly="1"/>
+				</header>
+				<sheet>
+					<group>
+						<group>
+							<field name="name"/>
+							<field name="date"/>
+						</group>
+						<notebook>
+							<page>
+								<field name="line_ids" string="Profiles" readonly="state != 'draft'">
+									<list string="Profiles" editable="bottom">
+										<field name="partner_id" required="1" domain="[('hcp','=',True)]"/>
+										<field name="name" required="1"/>
+										<field name="exist_flag" readonly="1"/>
+									</list>
+								</field>
+							</page>
+						</notebook>
+					</group>
+				 </sheet>
+            </form>
+        </field>
+    </record>
+	
+   <record id="provider_profile_tree_view" model="ir.actions.act_window">
+        <field name="name">Provider Profiles</field>
+        <field name="res_model">provider.profile</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_provider_profile_tree"/>
+   </record>
+   
+   <menuitem id="menu_provider_portal" name="Provider Portal"
+		parent="hmo_management.menu_client_config"
+		action="hmo_integration.provider_profile_tree_view" sequence="2"/>  
+		
+	<menuitem id="menu_provider_portal_hs" name="Provider Portal"
+		parent="hmo_management.menu_master_data"
+		action="hmo_integration.provider_profile_tree_view" sequence="8"
+		groups="hmo_management.group_health_services"/>  
+		
+    
+	<record id="ir_seq_profdoc" model="ir.sequence">
+		<field name="name">PRO</field>
+		<field name="code">profdoc.seq</field>
+		<field name="prefix">PRO/</field>
+		<field name="padding">5</field>
+		<field name="number_increment">1</field>
+		<field name="number_next_actual">1</field>
+		<field name="implementation">standard</field>
+	</record>
+   
+</odoo>

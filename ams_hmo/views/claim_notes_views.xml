@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- HMO notes sent to the provider portal: one under the diagnoses, one under the products. -->
+    <record id="view_claims_form_tab_notes" model="ir.ui.view">
+        <field name="name">claims.form.tab.notes</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="hmo_management.view_claims_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='diagnosis_lines']" position="after">
+                <separator string="Diagnosis Notes"/>
+                <field name="diagnosis_note" nolabel="1"
+                       placeholder="Notes on the diagnoses and investigations. Sent to the provider portal (read-only there)."/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']" position="after">
+                <separator string="Product Notes"/>
+                <field name="product_note" nolabel="1"
+                       placeholder="Notes on the products and services. Sent to the provider portal (read-only there)."/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

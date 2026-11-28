@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="enrollee_coverage_detail_report">
+            <div style="font-size:10px; font-family: 'Helvetica', 'Arial', sans-serif; color: #333; {{'page-break-after: always;' if not o_last else ''}}">
+                <div class="page-front" style="padding: 15px;">
+                    
+                    <table width="100%" style="border-bottom: 3px solid #1a237e; border-collapse:collapse; margin-bottom: 15px;">
+                        <tr>
+                            <td width="20%" style="padding-bottom: 10px;">
+                                <center>
+                                    <img t-if="res_company.logo" t-att-src="image_data_uri(res_company.logo)" style="height: 45px; width: auto;"/>
+                                </center>
+                            </td>
+                            <td width="80%" style="text-align: center; vertical-align: middle; padding-bottom: 10px;">
+                                <h3 style="margin:0; color: #1a237e; text-transform: uppercase; letter-spacing: 1px;">Enrollee Coverage List</h3>
+                                <div style="font-size: 11px; color: #666; margin-top: 5px;">
+                                    <strong>Encounter Date: </strong> <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%B %d, %Y')"/>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <div style="background-color: #f5f5f5; border-left: 5px solid #1a237e; padding: 10px; margin-bottom: 20px;">
+                        <table width="100%">
+                            <tr>
+                                <td>
+                                    <span style="font-size: 9px; color: #1a237e; font-weight: bold;">HCP / PROVIDER NAME</span><br/>
+                                    <span style="font-size: 14px; font-weight: bold;"><t t-esc="o['name']"/></span>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <table width="100%" style="border-collapse:collapse; border: 1px solid #e0e0e0;">
+                        <thead>
+                            <tr style="background-color: #1a237e; color: white; text-align: left; font-size: 9px;">
+                                <th style="padding: 8px; border: 1px solid #1a237e; width: 5%;">SN</th>
+                                <th style="padding: 8px; border: 1px solid #1a237e; width: 15%;">ENR. CODE</th>
+                                <th style="padding: 8px; border: 1px solid #1a237e; width: 40%;">FULL NAME (SURNAME FIRST)</th>
+                                <th style="padding: 8px; border: 1px solid #1a237e; width: 20%;">HEALTH PLAN</th>
+                                <th style="padding: 8px; border: 1px solid #1a237e; width: 20%; text-align: center;">COVERAGE STATUS</th>
+                            </tr>
+                        </thead>
+                        <tbody style="font-size: 9.5px;">
+                            <t t-set="i" t-value="0" />
+                            <tr t-foreach="print_capitation(o)" t-as="line" style="border-bottom: 1px solid #eee;">
+                                <t t-set="i" t-value="i+1"/>
+                                <td style="padding: 6px; text-align: center; border-right: 1px solid #f0f0f0;"><span t-esc="i"/></td>
+                                <td style="padding: 6px; font-weight: bold; border-right: 1px solid #f0f0f0;"><span t-esc="line['code']"/></td>
+                                <td style="padding: 6px; border-right: 1px solid #f0f0f0;">
+                                    <span t-esc="line['surname']"/>, <span t-esc="line['firstname']"/> <span t-esc="line['othername']"/>
+                                </td>
+                                <td style="padding: 6px; border-right: 1px solid #f0f0f0;"><span t-esc="line['name']"/></td>
+                                <td style="padding: 6px; text-align: center;">
+                                    <t t-if="not line.get('uncapitated')">
+                                        <span style="display: inline-block; padding: 2px 6px; background-color: #e8f5e9; color: #2e7d32; border-radius: 3px; font-weight: bold;">CAPITATED</span>
+                                    </t>
+                                    <t t-else="">
+                                        <span style="display: inline-block; padding: 2px 6px; background-color: #fff3e0; color: #ef6c00; border-radius: 3px; font-weight: bold;">FFS (UN-CAP)</span>
+                                    </t>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div style="margin-top: 25px; padding: 15px; background-color: #fafafa; border-radius: 4px; border: 1px dashed #ccc;">
+                        <table width="100%">
+                            <tr>
+                                <td width="33%" style="text-align: left;">
+                                    <span style="color: #666; font-size: 9px;">TOTAL BENEFICIARIES</span><br/>
+                                    <span style="font-size: 16px; font-weight: bold; color: #1a237e;"><t t-esc="i"/></span>
+                                </td>
+                                <td width="67%" style="text-align: right;">
+                                    <span style="color: #666; font-size: 9px;">TOTAL CAPITATION PAYABLE</span><br/>
+                                    <t t-foreach="sum_capitation(o)" t-as="p">
+                                        <span style="font-size: 18px; font-weight: bold; color: #d32f2f;">
+                                            <t t-esc="res_company.currency_id.symbol"/> <t t-esc="'{0:,.2f}'.format(float(p['caps']))"/>
+                                        </span>
+                                    </t>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <div style="margin-top: 40px; font-size: 8px; color: #999; text-align: center;">
+                        <p>This document is an official enrollee coverage list. Verification of identity is required at the point of care.</p>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+        <template id="enrollee_list_coverage_template">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-call="hmo_management.enrollee_coverage_detail_report"/>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

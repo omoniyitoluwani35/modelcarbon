@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_claims_form_utilization" model="ir.ui.view">
+        <field name="name">claims.form.utilization</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="hmo_management.view_claims_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button type="object" name="action_view_utilization_claims" class="oe_stat_button"
+                        icon="fa-heartbeat" invisible="not util_policy_active">
+                    <div class="o_stat_info">
+                        <span class="o_stat_value"><field name="util_used" widget="monetary" nolabel="1"/></span>
+                        <span class="o_stat_text">Utilized</span>
+                    </div>
+                </button>
+            </xpath>
+
+            <xpath expr="//div[hasclass('oe_title')]" position="after">
+                <div class="alert alert-warning mb-2" role="alert" invisible="not enrollee_id or util_policy_active">
+                    This enrollee has no policy start date, so no utilization is shown.
+                </div>
+            </xpath>
+
+            <xpath expr="//sheet/notebook" position="inside">
+                <page string="Utilization" name="utilization" invisible="not util_policy_active">
+                    <group>
+                        <group>
+                            <label for="util_period_start" string="Policy Period"/>
+                            <div class="o_row">
+                                <field name="util_period_start" nolabel="1"/>
+                                <span>to</span>
+                                <field name="util_period_end" nolabel="1"/>
+                            </div>
+                            <field name="util_total_after"/>
+                        </group>
+                        <group>
+                            <label for="util_used"/>
+                            <div class="o_row">
+                                <field name="util_used" nolabel="1"/>
+                                <span class="text-muted">(<field name="util_used_count" nolabel="1" class="oe_inline"/> claims)</span>
+                            </div>
+                            <label for="util_pending"/>
+                            <div class="o_row">
+                                <field name="util_pending" nolabel="1"/>
+                                <span class="text-muted">(<field name="util_pending_count" nolabel="1" class="oe_inline"/> claims)</span>
+                            </div>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

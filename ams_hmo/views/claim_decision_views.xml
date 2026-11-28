@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- A place on the HMO claim for the approval/rejection reason that goes into the email. -->
+    <record id="view_claims_form_decision_notes" model="ir.ui.view">
+        <field name="name">claims.form.decision.notes</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="hmo_management.view_claims_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/notebook" position="after">
+                <field name="api_ref" invisible="1"/>
+                <separator invisible="not api_ref"/>
+                <field name="note" nolabel="1" invisible="not api_ref"
+                       placeholder="Reason for approving or rejecting this request. It is included in the email sent to the hospital."/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Enrollee scheme on the claim, read from the enrollee. -->
+    <record id="view_claims_form_scheme" model="ir.ui.view">
+        <field name="name">claims.form.scheme</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="hmo_management.view_claims_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='enrollee_id']" position="after">
+                <field name="enrollee_scheme"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

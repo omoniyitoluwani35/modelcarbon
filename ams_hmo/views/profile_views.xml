@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Provider profile upload: show the NHIS flag and linked profile that are sent to the portal. -->
+    <record id="view_provider_profile_form_nhis" model="ir.ui.view">
+        <field name="name">provider.profile.form.nhis</field>
+        <field name="model">provider.profile</field>
+        <field name="inherit_id" ref="hmo_integration.view_provider_profile_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='line_ids']/list/field[@name='partner_id']" position="after">
+                <field name="is_nhis"/>
+                <field name="other_profile_id"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

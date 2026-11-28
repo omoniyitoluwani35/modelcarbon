@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hmo_zone_user,hmo.zone user,model_hmo_zone,base.group_user,1,0,0,0
+access_hmo_zone_health_services,hmo.zone health services,model_hmo_zone,hmo_management.group_health_services,1,1,1,1
+access_hmo_zone_enrollee_admin,hmo.zone enrollee admin,model_hmo_zone,hmo_management.group_enrollee_admin,1,1,1,1
+access_hmo_zone_system,hmo.zone system,model_hmo_zone,base.group_system,1,1,1,1
+access_hmo_other_email_user,hmo.other.email user,model_hmo_other_email,base.group_user,1,0,0,0
+access_hmo_other_email_health_services,hmo.other.email health services,model_hmo_other_email,hmo_management.group_health_services,1,1,1,1
+access_hmo_other_email_enrollee_admin,hmo.other.email enrollee admin,model_hmo_other_email,hmo_management.group_enrollee_admin,1,1,1,1
+access_hmo_other_email_system,hmo.other.email system,model_hmo_other_email,base.group_system,1,1,1,1

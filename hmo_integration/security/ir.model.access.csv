@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_pportal,Provider Portal Management,hmo_integration.model_provider_profile,hmo_management.group_enrollee_admin,1,1,1,1
+access_pportal_lines,Provider Portal Lines,hmo_integration.model_profile_line,hmo_management.group_enrollee_admin,1,1,1,1
+access_pportal_hs,Provider Portal Management HS,hmo_integration.model_provider_profile,hmo_management.group_health_services,1,1,1,1
+access_pportal_lines_hs,Provider Portal Lines HS,hmo_integration.model_profile_line,hmo_management.group_health_services,1,1,1,1

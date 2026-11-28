@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_partner_form_hmo_zone" model="ir.ui.view">
+        <field name="name">res.partner.form.hmo.zone</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='category_id']" position="after">
+                <field name="zone_id" invisible="not hcp" options="{'no_create': True}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_partner_list_hmo_zone" model="ir.ui.view">
+        <field name="name">res.partner.list.hmo.zone</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="inside">
+                <field name="zone_id" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_partner_search_hmo_zone" model="ir.ui.view">
+        <field name="name">res.partner.search.hmo.zone</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="zone_id"/>
+                <filter name="group_by_zone" string="Zone" context="{'group_by': 'zone_id'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- NHIS <-> Private profile link: shown on NHIS profiles only. -->
+    <record id="view_partner_form_other_profile" model="ir.ui.view">
+        <field name="name">res.partner.form.other.profile</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="hmo_management.view_order_form_inherit"/>
+        <field name="arch" type="xml">
+            <!-- A linked profile cannot switch between NHIS and Private. -->
+            <xpath expr="//field[@name='nhis']" position="attributes">
+                <attribute name="readonly">other_profile_id</attribute>
+            </xpath>
+            <xpath expr="//field[@name='nhis']" position="after">
+                <field name="other_profile_id" invisible="not nhis"
+                       options="{'no_create': True, 'no_quick_create': True}"
+                       placeholder="Private profile of this hospital"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

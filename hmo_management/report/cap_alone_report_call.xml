@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="action_report_cap_alone" model="ir.actions.report">
+            <field name="name">Print Capitation List (Strict)</field>
+            <field name="model">res.partner</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">hmo_management.cap_alone_report_template</field>
+            <field name="report_file">hmo_management.cap_alone_report_template</field>
+            <field name="print_report_name">'Capitation List (Strict) - %s' % (object.name)</field>
+            <field name="binding_model_id" ref="base.model_res_partner"/>
+            <field name="binding_type">report</field>
+        </record>
+
+        <record id="action_report_enrollee_coverage" model="ir.actions.report">
+            <field name="name">Print Enrollee List (with coverage)</field>
+            <field name="model">res.partner</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">hmo_management.enrollee_list_coverage_template</field>
+            <field name="report_file">hmo_management.enrollee_list_coverage_template</field>
+            <field name="print_report_name">'Enrollee List (Coverage) - %s' % (object.name)</field>
+            <field name="binding_model_id" ref="base.model_res_partner"/>
+            <field name="binding_type">report</field>
+        </record>
+
+        <record id="action_report_enrollee_list" model="ir.actions.report">
+            <field name="name">Print Enrollee List</field>
+            <field name="model">res.partner</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">hmo_management.enrollee_list_template</field>
+            <field name="report_file">hmo_management.enrollee_list_template</field>
+            <field name="print_report_name">'Enrollee List - %s' % (object.name)</field>
+            <field name="binding_model_id" ref="base.model_res_partner"/>
+            <field name="binding_type">report</field>
+        </record>
+    </data>
+</odoo>

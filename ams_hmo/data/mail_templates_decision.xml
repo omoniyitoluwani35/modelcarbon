@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <record id="mail_template_auth_approved" model="mail.template">
+            <field name="name">HMO: Authorization approved (to hospital)</field>
+            <field name="model_id" ref="purchase.model_purchase_order"/>
+            <field name="subject">Authorization approved: {{ object.name }} for {{ object.enrollee_id.display_name or '' }}</field>
+            <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+            <field name="auto_delete" eval="True"/>
+            <field name="body_html" type="html">
+<div style="font-family: Arial, sans-serif; font-size: 14px;">
+    <p>Dear <t t-out="object.partner_id.name or 'Provider'"/>,</p>
+    <p>Your authorization request <strong t-out="object.api_ref or ''"/> has been <strong style="color: #1a7f37;">approved</strong>.</p>
+    <table style="border-collapse: collapse;">
+        <tr><td style="padding: 2px 12px 2px 0;">Authorization (PA) code</td><td><strong t-out="object.name or ''"/></td></tr>
+        <tr><td style="padding: 2px 12px 2px 0;">Enrollee</td><td t-out="object.enrollee_id.display_name or ''"/></tr>
+        <tr><td style="padding: 2px 12px 2px 0;">Health plan</td><td t-out="object.plan_id.display_name or ''"/></tr>
+        <tr><td style="padding: 2px 12px 2px 0;">Date of encounter</td><td t-out="format_datetime(object.date_order) or ''"/></tr>
+    </table>
+    <t t-if="not is_html_empty(object.note)">
+        <p style="margin-top: 12px;"><strong>Notes</strong></p>
+        <div t-out="object.note"/>
+    </t>
+    <p style="margin-top: 16px;">Please quote the PA code when submitting the claim on the provider portal.</p>
+    <p>Regards,<br/><t t-out="object.company_id.name or ''"/></p>
+</div>
+            </field>
+        </record>
+
+        <record id="mail_template_auth_rejected" model="mail.template">
+            <field name="name">HMO: Authorization rejected (to hospital)</field>
+            <field name="model_id" ref="purchase.model_purchase_order"/>
+            <field name="subject">Authorization request {{ object.api_ref or object.name }} rejected</field>
+            <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+            <field name="auto_delete" eval="True"/>
+            <field name="body_html" type="html">
+<div style="font-family: Arial, sans-serif; font-size: 14px;">
+    <p>Dear <t t-out="object.partner_id.name or 'Provider'"/>,</p>
+    <p>Your authorization request <strong t-out="object.api_ref or ''"/> has been <strong style="color: #c62828;">rejected</strong>.</p>
+    <table style="border-collapse: collapse;">
+        <tr><td style="padding: 2px 12px 2px 0;">Enrollee</td><td t-out="object.enrollee_id.display_name or ''"/></tr>
+        <tr><td style="padding: 2px 12px 2px 0;">Date of encounter</td><td t-out="format_datetime(object.date_order) or ''"/></tr>
+    </table>
+    <p style="margin-top: 12px;"><strong>Reason</strong></p>
+    <div t-if="not is_html_empty(object.note)" t-out="object.note"/>
+    <p t-else="">No reason was recorded. Please check the request on the provider portal or contact us.</p>
+    <p style="margin-top: 16px;">Regards,<br/><t t-out="object.company_id.name or ''"/></p>
+</div>
+            </field>
+        </record>
+
+    </data>
+</odoo>

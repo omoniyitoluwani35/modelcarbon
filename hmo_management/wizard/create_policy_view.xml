@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    
+    <record id="create_policy_view" model="ir.ui.view">
+        <field name="name">Create Policy</field>
+        <field name="model">create.policy</field>
+        <field name="arch" type="xml">
+            <form string="Create Policy">
+                <separator colspan="4" string="Create customer policy"/>
+                <group>
+                    <field name="start_date" />
+                    <field name="end_date" />
+                    <field name="quantity" />
+                </group>
+                <footer>
+                    <button name="generate_policy" string="Create Customer Policy" type="object" class="oe_highlight"/>
+                    <button string="Cancel" class="oe_link" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="policy_operations_view" model="ir.ui.view">
+        <field name="name">Policy Operations</field>
+        <field name="model">create.policy</field>
+        <field name="arch" type="xml">
+            <form string="Policy Operations">
+                <separator colspan="4" string="Create customer policy"/>
+                <group>
+                    <field name="customer_id" />
+                    <field name="start_date" />
+                    <field name="end_date" />
+                    <field name="quantity" />
+                </group>
+                <footer>
+                    <button name="policy_operations" string="Create Customer Policy" type="object" class="oe_highlight"/>
+                    <button string="Cancel" class="oe_link" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+  
+    <record id="action_policy_operations" model="ir.actions.act_window">
+        <field name="name">Policy Operations</field>
+        <field name="res_model">create.policy</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="policy_operations_view"/>
+        <field name="target">new</field>
+    </record>
+
+    <record id="action_view_wizard_create_policy" model="ir.actions.act_window">
+        <field name="name">Create Policy</field>
+        <field name="res_model">create.policy</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="create_policy_view"/>
+        <field name="target">new</field>
+    </record>
+
+
+    <record id="create_policy_binding" model="ir.actions.act_window">
+        <field name="name">Create Additional Policy</field>
+        <field name="res_model">create.policy</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="create_policy_view"/>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="model_enrollee"/>
+        <field name="binding_type">action</field>
+        <field name="binding_view_types">list,form</field>
+    </record>
+
+</odoo>

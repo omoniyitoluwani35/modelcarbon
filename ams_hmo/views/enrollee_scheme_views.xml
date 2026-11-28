@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_enrollee_form_scheme" model="ir.ui.view">
+        <field name="name">enrollee.form.scheme</field>
+        <field name="model">enrollee</field>
+        <field name="inherit_id" ref="hmo_management.view_enrollee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='plan']" position="after">
+                <field name="scheme"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_enrollee_list_scheme" model="ir.ui.view">
+        <field name="name">enrollee.list.scheme</field>
+        <field name="model">enrollee</field>
+        <field name="inherit_id" ref="hmo_management.view_enrollee_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='plan']" position="after">
+                <field name="scheme" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_enrollee_search_scheme" model="ir.ui.view">
+        <field name="name">enrollee.search.scheme</field>
+        <field name="model">enrollee</field>
+        <field name="inherit_id" ref="hmo_management.enrollee_search_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="scheme"/>
+                <filter name="scheme_nysc" string="NYSC" domain="[('scheme', '=', 'nysc')]"/>
+                <filter name="scheme_nhia" string="NHIA" domain="[('scheme', '=', 'nhia')]"/>
+                <filter name="scheme_private" string="Private" domain="[('scheme', '=', 'private')]"/>
+                <filter name="group_by_scheme" string="Scheme" context="{'group_by': 'scheme'}"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
